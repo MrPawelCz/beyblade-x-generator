@@ -1,0 +1,18 @@
+{
+  "name": "beyblade-x-generator",
+  "version": "1.0.0",
+  "description": "Webowy generator Bladeów (Beyblade X) — parametryczny model, podglad 3D i eksport STL",
+  "scripts": {
+    "build": "esbuild src/app.mjs --bundle --minify --format=esm --target=es2022 --outfile=app.js --loader:.wasm=binary --external:node:module && node scripts/offline.mjs",
+    "test": "node test/test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "manifold-3d": "^3.5.1",
+    "three": "^0.185.1"
+  },
+  "private": true
+}

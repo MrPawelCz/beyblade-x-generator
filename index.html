@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generator Blade'ów — Beyblade X</title>
+  <style>
+    :root {
+      --tlo: #0b0e14; --panel: #141926; --ramka: #232b3d;
+      --tekst: #e7ecf5; --przygaszony: #8b95a8; --akcent: #5b8cff;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--tlo); color: var(--tekst);
+      display: flex; flex-direction: column;
+    }
+    header {
+      padding: 10px 16px; border-bottom: 1px solid var(--ramka);
+      display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+    }
+    header h1 { font-size: 18px; margin: 0; }
+    header .info { color: var(--przygaszony); font-size: 12.5px; }
+    main { flex: 1; display: flex; min-height: 0; }
+    #panel {
+      width: 340px; min-width: 300px; overflow-y: auto;
+      background: var(--panel); border-right: 1px solid var(--ramka);
+      padding: 12px 14px 24px;
+    }
+    #panel h3 {
+      font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+      color: var(--przygaszony); margin: 18px 0 6px;
+    }
+    .pole { display: grid; grid-template-columns: 1fr 72px; gap: 4px 8px; margin-bottom: 10px; }
+    .pole label { grid-column: 1 / -1; font-size: 13px; }
+    .pole input[type="range"] { width: 100%; accent-color: var(--akcent); }
+    .pole input[type="number"] {
+      width: 72px; background: var(--tlo); color: var(--tekst);
+      border: 1px solid var(--ramka); border-radius: 6px; padding: 3px 6px; font-size: 13px;
+    }
+    select, button {
+      font: inherit; border-radius: 8px; border: 1px solid var(--ramka);
+      background: var(--tlo); color: var(--tekst); padding: 7px 10px;
+    }
+    select { width: 100%; margin-bottom: 4px; }
+    .przyciski { display: flex; gap: 8px; margin: 10px 0 2px; }
+    button#pobierz {
+      flex: 1; background: var(--akcent); border-color: var(--akcent);
+      color: #fff; font-weight: 600; cursor: pointer;
+    }
+    button#pobierz:disabled { opacity: .5; cursor: default; }
+    button#reset { cursor: pointer; }
+    #widok { flex: 1; position: relative; min-width: 0; }
+    #widok canvas { display: block; width: 100%; height: 100%; }
+    #ladowanie {
+      position: absolute; inset: 0; display: flex; align-items: center;
+      justify-content: center; background: rgba(11,14,20,.85);
+      font-size: 15px; color: var(--przygaszony); z-index: 5;
+    }
+    #status { font-size: 12.5px; color: var(--przygaszony); margin-top: 10px; line-height: 1.5; }
+    #ostrzezenie { font-size: 12.5px; color: #ffb454; margin-top: 6px; }
+    .notka {
+      font-size: 12px; color: var(--przygaszony); border: 1px dashed var(--ramka);
+      border-radius: 8px; padding: 8px 10px; margin-top: 14px; line-height: 1.5;
+    }
+    @media (max-width: 760px) {
+      main { flex-direction: column; }
+      #panel { width: 100%; min-width: 0; max-height: 55%; border-right: 0; border-bottom: 1px solid var(--ramka); }
+      #widok { min-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌀 Generator Blade'ów — Beyblade X</h1>
+    <span class="info">ustaw suwaki → obejrzyj w 3D → pobierz STL do druku</span>
+  </header>
+  <main>
+    <div id="panel">
+      <h3>Preset</h3>
+      <select id="preset"></select>
+      <div class="przyciski">
+        <button id="pobierz" disabled>⬇ Pobierz STL</button>
+        <button id="reset" title="Przywróć wartości domyślne">Reset</button>
+      </div>
+      <div id="status">Ładowanie…</div>
+      <div id="ostrzezenie"></div>
+      <div id="pola"></div>
+      <div class="notka">
+        Takara Tomy nie publikuje oficjalnych wymiarów — wartości interfejsu są
+        orientacyjne. Zmierz suwmiarką prawdziwy Blade, popraw parametry i
+        wydrukuj najpierw mały test pasowania. Wydruki są dużo lżejsze od
+        metalowych oryginałów i nie nadają się na oficjalne turnieje — tylko do
+        domowej zabawy.
+      </div>
+    </div>
+    <div id="widok">
+      <div id="ladowanie">Ładowanie silnika 3D…</div>
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
